@@ -6,7 +6,7 @@
 /*   By: croy <croy@noreply42.invalid>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/12/08 14:58:56 by croy              #+#    #+#             */
-/*   Updated: 2022/12/09 18:02:43 by croy             ###   ########lyon.fr   */
+/*   Updated: 2022/12/12 13:27:31 by croy             ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,6 +15,7 @@
 #include <stdio.h>
 #include <fcntl.h>
 #include <unistd.h>
+#include <limits.h>
 
 /*
 Repeated calls to gnl should read the text file pointed by fd, one line at a time
@@ -84,11 +85,12 @@ char	*gnl_str_join(char *stash, char *buffer)
 	j = 0;
 	//printf("\nbuffer='%s'", buffer);
 	//printf("\nstash='%s'\n", stash);
-	if (!stash || !buffer)
-		return (NULL);
+	//if (!stash || !buffer)
+	//	return (NULL);
 	dst = malloc(sizeof(char) * (ft_strlen(stash) + ft_strlen(buffer) + 1));
 	if (!dst)
 		return (NULL);
+	//printf("\ndst = %p", dst);
 	while (stash[i])
 		dst[j++] = stash[i++];
 	i = 0;
@@ -114,28 +116,29 @@ char	*zboubi(int fd, char *stash)
 	char	*buffer;
 	int		can_read_lamar;
 
-	//printf("\n\nEntered zboubi");
 	if (!stash)
 	{
 		stash = malloc(1);
-		stash[0] = 0;
+		//printf("\nstash = %p", stash);
+		stash[0] = '\0';
 	}
-	buffer = malloc(sizeof(char) * BUFFER_SIZE + 1);
 	can_read_lamar = 1;
+	buffer = malloc(sizeof(char) * BUFFER_SIZE + 1);
 	if (!buffer)
 		return (NULL);
+	//printf("\nbuffer = %p", buffer);
 	//printf("\nzboubi: no error in buffer");
 	while (can_read_lamar)
 	{
 		//printf("\nEntered the can read lamar");
 		can_read_lamar = read(fd, buffer, BUFFER_SIZE);
 		//printf("\nzboubi: buffer='%s'", buffer);
-		if (can_read_lamar == -1)
+		if (can_read_lamar < 0)
 			return (free(buffer), NULL);
 		//printf("\nNo error in can read lamar");
 		buffer[can_read_lamar] = '\0';
 		stash = morgan_free_stash(stash, buffer);
-		if (ft_strrchr(stash, '\n'))
+		if (ft_strrchr(buffer, '\n'))
 			break ;
 	}
 	return (free(buffer), stash);
@@ -148,22 +151,24 @@ char	*fill_line(char *stash)
 
 	i = 0;
 	//printf("\n\nEntered the fill line");
-	while (stash[i] != '\n')
+	if (!stash[i])
+		return (NULL);
+	while (stash[i] && stash[i] != '\n')
 		i++;
 	if (stash[i] == '\n')
 		i++;
-	//printf("\nFound a n");
 	line = malloc(sizeof(char) * (i + 1));
 	if (!line)
 		return (NULL);
+	//printf("\nline = %p", line);
 	i = 0;
-	while (stash[i] != '\n')
+	while (stash[i] && stash[i] != '\n')
 	{
 		line[i] = stash[i];
 		i++;
 	}
 	if (stash[i] == '\n')
-		line[i] = '\n';
+		line[i++] = '\n';
 	line[i] = '\0';
 	return (line);
 }
@@ -176,23 +181,27 @@ char	*clean_stash(char *stash)
 
 	i = 0;
 	j = 0;
-	while (stash[i] != '\n' && stash[i])
+	while (stash[i] && stash[i] != '\n' )
 		i++;
 	if (!stash[i])
-		return (NULL);
-	temp = malloc(sizeof(char) * (ft_strlen(stash) - i + 1));
+		return (free(stash), NULL);
+	temp = malloc(sizeof(char) * ((ft_strlen(stash) - i) + 1));
 	if (!temp)
 		return (NULL);
+	//printf("\ntemp = %p", temp);
 	i++;
 	//printf("\nstash iluxe[%zu]='%c'\n", i, stash[i]);
 	//printf("\nstash iluxe='%s'\n", stash);
 	while (stash[i + j])
 	{
 		temp[j] = stash[i + j];
-		//printf("\nstash[%zu]='%c'\n", i, stash[i]);
+		//printf("\nstash[%zu]='%c'\n", i + j, stash[i + j]);
 		j++;
 	}
-	temp[i] = '\0';
+	temp[j] = '\0';
+	//if (stash)
+	//	free(stash);
+	//return (temp);
 	return (free(stash), temp);
 }
 
@@ -205,20 +214,20 @@ char	*clean_stash(char *stash)
  */
 char	*get_next_line(int fd)
 {
-	static char	*stash;
+	static char	*stash[OPEN_MAX];
 	char		*line;
 
-	if (!fd || BUFFER_SIZE < 0 || read(1, 0, 0) < 0)
-		return (NULL);
+	if (fd < OPEN_MAX || BUFFER_SIZE <= 0 || read(fd, 0, 0) != 0)
+		return (free(stash), stash[fd] = NULL, NULL);
 	//printf("\nNo error in fd, buffersize or read");
-	stash = zboubi(fd, stash);
+	stash[fd] = zboubi(fd, stash);
 	//printf("\nstash='%s'\n", stash);
 	line = fill_line(stash);
-	stash = clean_stash(stash);
+	stash[fd] = clean_stash(stash);
 	//printf("\nstash post cc='%s'\n", stash);
-	//printf("\nline='%s'", line);
+	//printf(s"\nline='%s'", line);
 
-	return("line");
+	return(line);
 }
 
 //int main(void)
@@ -227,8 +236,7 @@ char	*get_next_line(int fd)
 
 //	//char *dst = gnl_str_join("lol", " loli");
 //	//printf("\ndst = %s", dst);
-//	get_next_line(fd);
-//	printf("\n\n\nHEYA MATE\n\n");
-//	get_next_line(fd);
+//	printf("\n1: '%s'", get_next_line(fd));
+//	printf("\n2: '%s'", get_next_line(fd));
 //	return (0);
 //}
