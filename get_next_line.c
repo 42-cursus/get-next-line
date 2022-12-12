@@ -6,7 +6,7 @@
 /*   By: croy <croy@noreply42.invalid>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/12/08 14:58:56 by croy              #+#    #+#             */
-/*   Updated: 2022/12/12 16:17:02 by croy             ###   ########lyon.fr   */
+/*   Updated: 2022/12/12 16:38:06 by croy             ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,11 +28,11 @@ char	*check_buffer(int fd, char *stash)
 
 	if (!stash)
 	{
-		stash = malloc(1);
+		stash = malloc(sizeof(char));
+		if (!stash)
+			return (NULL);
 		stash[0] = '\0';
 	}
-	if (!stash)
-		return (NULL);
 	can_read = 1;
 	buffer = malloc(sizeof(char) * BUFFER_SIZE + 1);
 	if (!buffer)
@@ -117,7 +117,13 @@ char	*get_next_line(int fd)
 	if (fd < 0 || BUFFER_SIZE <= 0 || read(fd, 0, 0) != 0)
 		return (free(stash), stash = NULL, NULL);
 	stash = check_buffer(fd, stash);
+	//if (!stash)
+	//	return (free(stash), stash = NULL, NULL);
 	line = fill_line(stash);
+	//if (!line)
+	//	return (free(stash), stash = NULL, NULL);
 	stash = clean_stash(stash);
+	//if (!stash)
+	//	return (free(stash), stash = NULL, line);
 	return (line);
 }
