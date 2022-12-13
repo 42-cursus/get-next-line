@@ -3,14 +3,15 @@
 /*                                                        :::      ::::::::   */
 /*   get_next_line_bonus.c                              :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: croy <croy@noreply42.invalid>              +#+  +:+       +#+        */
+/*   By: croy <marvin@42.fr>                        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/12/08 14:58:56 by croy              #+#    #+#             */
-/*   Updated: 2022/12/12 15:30:50 by croy             ###   ########lyon.fr   */
+/*   Updated: 2022/12/13 13:51:17 by croy             ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "get_next_line_bonus.h"
+# define OPEN_MAX 10240
 
 char	*add_to_stash(char *stash, char *buffer)
 {
@@ -28,7 +29,9 @@ char	*check_buffer(int fd, char *stash)
 
 	if (!stash)
 	{
-		stash = malloc(1);
+		stash = malloc(sizeof(char));
+		if (!stash)
+			return (NULL);
 		stash[0] = '\0';
 	}
 	can_read = 1;
