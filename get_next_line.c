@@ -19,7 +19,8 @@ char	*add_to_stash(char *stash, char *buffer)
 	dst = gnl_str_join(stash, buffer);
 	//if (!dst)
 	//{
-
+	//	free(stash);
+	//	stash = NULL;
 	//	return (NULL);
 	//}
 	free(stash);
@@ -52,12 +53,12 @@ char	*check_buffer(int fd, char *stash)
 			return (free(buffer), NULL);
 		buffer[can_read] = '\0';
 		stash = add_to_stash(stash, buffer);
-		//if (!stash)
-		//{
+		if (!stash)
+		{
 		//	stash = NULL;
-		//	free(stash);
-		//	return (NULL);
-		//}
+			free(buffer);
+			return (NULL);
+		}
 
 		//if (can_read == 0 && stash[0] == '\0')
 		//	return (free(buffer), NULL);
