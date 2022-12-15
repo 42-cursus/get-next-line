@@ -111,7 +111,7 @@ char	*clean_stash(char *stash)
 		return (free(stash), NULL);
 	temp = malloc(sizeof(char) * ((ft_strlen(stash) - i) + 1));
 	if (!temp)
-		return (NULL);
+		return (free(stash), NULL);
 	i++;
 	while (stash[i + j])
 	{
@@ -144,8 +144,8 @@ char	*get_next_line(int fd)
 		return (NULL);
 	}
 	line = fill_line(stash);
-	//if (!line)
-	//	return (free(stash), stash = NULL, NULL);
+	if (!line)
+		return (free(stash), stash = NULL, NULL);
 	stash = clean_stash(stash);
 	//if (!stash)
 	//	return (free(stash), stash = NULL, line);
