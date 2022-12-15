@@ -6,12 +6,11 @@
 /*   By: croy <croy@noreply42.invalid>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/12/08 14:58:56 by croy              #+#    #+#             */
-/*   Updated: 2022/12/14 14:47:06 by croy             ###   ########lyon.fr   */
+/*   Updated: 2022/12/15 16:44:28 by croy             ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "get_next_line_bonus.h"
-//# define OPEN_MAX 10240
 
 char	*add_to_stash(char *stash, char *buffer)
 {
