@@ -30,7 +30,6 @@ char	*check_buffer(int fd, char *stash)
 	if (!stash)
 	{
 		stash = calloc(1, sizeof(char));
-		//stash = malloc(sizeof(char));
 		if (!stash)
 			return (NULL);
 		stash[0] = '\0';
