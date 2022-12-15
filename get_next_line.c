@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   get_next_line.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: croy <marvin@42.fr>                        +#+  +:+       +#+        */
+/*   By: croy <croy@noreply42.invalid>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/12/08 14:58:56 by croy              #+#    #+#             */
-/*   Updated: 2022/12/13 14:02:48 by croy             ###   ########lyon.fr   */
+/*   Updated: 2022/12/15 11:35:46 by croy             ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,6 +18,7 @@ char	*add_to_stash(char *stash, char *buffer)
 
 	dst = gnl_str_join(stash, buffer);
 	free(stash);
+	//stash = NULL;
 	return (dst);
 }
 
@@ -28,7 +29,7 @@ char	*check_buffer(int fd, char *stash)
 
 	if (!stash)
 	{
-		// stash = calloc(1, sizeof(char));
+		//stash = calloc(1, sizeof(char));
 		stash = malloc(sizeof(char));
 		if (!stash)
 			return (NULL);
@@ -37,7 +38,8 @@ char	*check_buffer(int fd, char *stash)
 	can_read = 1;
 	buffer = malloc(sizeof(char) * BUFFER_SIZE + 1);
 	if (!buffer)
-		return (NULL);
+		//return (NULL);
+		return (free(stash), NULL);
 	while (can_read)
 	{
 		can_read = read(fd, buffer, BUFFER_SIZE);
@@ -45,10 +47,21 @@ char	*check_buffer(int fd, char *stash)
 			return (free(buffer), NULL);
 		buffer[can_read] = '\0';
 		stash = add_to_stash(stash, buffer);
+		//if (!stash)
+		//{
+		//	stash = NULL;
+		//	free(stash);
+		//	return (NULL);
+		//}
+
+		//if (can_read == 0 && stash[0] == '\0')
+		//	return (free(buffer), NULL);
 		if (ft_strrchr(buffer, '\n'))
 			break ;
 	}
-	return (free(buffer), stash);
+	free(buffer);
+	return (stash);
+	//return (free(buffer), stash);
 }
 
 char	*fill_line(char *stash)
@@ -119,12 +132,16 @@ char	*get_next_line(int fd)
 		return (free(stash), stash = NULL, NULL);
 	stash = check_buffer(fd, stash);
 	if (!stash)
-		return (free(stash), stash = NULL, NULL);
+	{
+	//	//free(stash);
+	//	//stash = NULL;
+		return (NULL);
+	}
 	line = fill_line(stash);
-	if (!line)
-		return (free(stash), stash = NULL, NULL);
+	//if (!line)
+	//	return (free(stash), stash = NULL, NULL);
 	stash = clean_stash(stash);
-	if (!stash)
-		return (free(stash), stash = NULL, line);
+	//if (!stash)
+	//	return (free(stash), stash = NULL, line);
 	return (line);
 }
