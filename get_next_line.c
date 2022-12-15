@@ -6,7 +6,7 @@
 /*   By: croy <croy@noreply42.invalid>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/12/08 14:58:56 by croy              #+#    #+#             */
-/*   Updated: 2022/12/15 11:35:46 by croy             ###   ########lyon.fr   */
+/*   Updated: 2022/12/15 12:34:50 by croy             ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,8 +17,13 @@ char	*add_to_stash(char *stash, char *buffer)
 	char	*dst;
 
 	dst = gnl_str_join(stash, buffer);
+	//if (!dst)
+	//{
+
+	//	return (NULL);
+	//}
 	free(stash);
-	//stash = NULL;
+	stash = NULL;
 	return (dst);
 }
 
@@ -29,8 +34,8 @@ char	*check_buffer(int fd, char *stash)
 
 	if (!stash)
 	{
-		//stash = calloc(1, sizeof(char));
-		stash = malloc(sizeof(char));
+		stash = calloc(1, sizeof(char));
+		//stash = malloc(sizeof(char));
 		if (!stash)
 			return (NULL);
 		stash[0] = '\0';
@@ -38,8 +43,8 @@ char	*check_buffer(int fd, char *stash)
 	can_read = 1;
 	buffer = malloc(sizeof(char) * BUFFER_SIZE + 1);
 	if (!buffer)
-		//return (NULL);
 		return (free(stash), NULL);
+		//return (NULL);
 	while (can_read)
 	{
 		can_read = read(fd, buffer, BUFFER_SIZE);
@@ -59,9 +64,9 @@ char	*check_buffer(int fd, char *stash)
 		if (ft_strrchr(buffer, '\n'))
 			break ;
 	}
-	free(buffer);
-	return (stash);
-	//return (free(buffer), stash);
+	//free(buffer);
+	//return (stash);
+	return (free(buffer), stash);
 }
 
 char	*fill_line(char *stash)
@@ -133,8 +138,8 @@ char	*get_next_line(int fd)
 	stash = check_buffer(fd, stash);
 	if (!stash)
 	{
-	//	//free(stash);
-	//	//stash = NULL;
+		//free(stash);
+		//stash = NULL; // aucun changement
 		return (NULL);
 	}
 	line = fill_line(stash);
