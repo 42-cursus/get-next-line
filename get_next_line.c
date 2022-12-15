@@ -45,17 +45,9 @@ char	*check_buffer(int fd, char *stash)
 			return (free(buffer), NULL);
 		buffer[can_read] = '\0';
 		stash = add_to_stash(stash, buffer);
-		if (!stash)
-		{
-		//	stash = NULL;
-			free(buffer);
-			return (NULL);
-		}
-		if (ft_strrchr(buffer, '\n'))
+		if (!stash || ft_strrchr(buffer, '\n'))
 			break ;
 	}
-	//free(buffer);
-	//return (stash);
 	return (free(buffer), stash);
 }
 
@@ -132,7 +124,7 @@ char	*get_next_line(int fd)
 	if (!line)
 		return (free(stash), stash = NULL, NULL);
 	stash = clean_stash(stash);
-	//if (!stash)
-	//	return (free(stash), stash = NULL, line);
+	if (!stash)
+		return (free(stash), stash = NULL, line);
 	return (line);
 }
