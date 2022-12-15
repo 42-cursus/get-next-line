@@ -6,7 +6,7 @@
 /*   By: croy <croy@noreply42.invalid>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/12/12 13:32:09 by croy              #+#    #+#             */
-/*   Updated: 2022/12/13 20:41:46 by croy             ###   ########lyon.fr   */
+/*   Updated: 2022/12/14 14:47:33 by croy             ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -94,33 +94,3 @@ void	*ft_calloc(size_t count, size_t size)
 	ft_bzero(dest, count * size);
 	return (dest);
 }
-
-
-
-
-
-/**
- * @brief allocates memory area and zeroes it
- *
- * @param count number of objects of byte 'size'
- * @param size byte size of each object
- * @return void* pointer to the allocated memory
- */
-// void	*ft_calloc(size_t count, size_t size)
-// {
-// 	char	*dst;
-// 	size_t	i;
-
-// 	i = 0;
-// 	if (size > 0 && count > SIZE_MAX / size)
-// 		return (NULL);
-// 	dst = malloc(count * size);
-// 	if (!dst)
-// 		return (NULL);
-// 	while (i < count * size)
-// 	{
-// 		dst[i] = '\0';
-// 		i++;
-// 	}
-// 	return (dst);
-// }
