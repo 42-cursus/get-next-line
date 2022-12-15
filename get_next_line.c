@@ -17,12 +17,6 @@ char	*add_to_stash(char *stash, char *buffer)
 	char	*dst;
 
 	dst = gnl_str_join(stash, buffer);
-	//if (!dst)
-	//{
-	//	free(stash);
-	//	stash = NULL;
-	//	return (NULL);
-	//}
 	free(stash);
 	stash = NULL;
 	return (dst);
@@ -45,7 +39,6 @@ char	*check_buffer(int fd, char *stash)
 	buffer = malloc(sizeof(char) * BUFFER_SIZE + 1);
 	if (!buffer)
 		return (free(stash), NULL);
-		//return (NULL);
 	while (can_read)
 	{
 		can_read = read(fd, buffer, BUFFER_SIZE);
@@ -59,9 +52,6 @@ char	*check_buffer(int fd, char *stash)
 			free(buffer);
 			return (NULL);
 		}
-
-		//if (can_read == 0 && stash[0] == '\0')
-		//	return (free(buffer), NULL);
 		if (ft_strrchr(buffer, '\n'))
 			break ;
 	}
@@ -138,11 +128,7 @@ char	*get_next_line(int fd)
 		return (free(stash), stash = NULL, NULL);
 	stash = check_buffer(fd, stash);
 	if (!stash)
-	{
-		//free(stash);
-		//stash = NULL; // aucun changement
 		return (NULL);
-	}
 	line = fill_line(stash);
 	if (!line)
 		return (free(stash), stash = NULL, NULL);
