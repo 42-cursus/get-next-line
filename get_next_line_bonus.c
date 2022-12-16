@@ -6,13 +6,13 @@
 /*   By: croy <croy@noreply42.invalid>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/12/08 14:58:56 by croy              #+#    #+#             */
-/*   Updated: 2022/12/15 16:44:28 by croy             ###   ########lyon.fr   */
+/*   Updated: 2022/12/16 12:42:18 by croy             ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "get_next_line_bonus.h"
 
-char	*add_to_stash(char *stash, char *buffer)
+static char	*add_to_stash(char *stash, char *buffer)
 {
 	char	*dst;
 
@@ -22,7 +22,7 @@ char	*add_to_stash(char *stash, char *buffer)
 	return (dst);
 }
 
-char	*check_buffer(int fd, char *stash)
+static char	*check_buffer(int fd, char *stash)
 {
 	char	*buffer;
 	int		can_read;
@@ -51,7 +51,7 @@ char	*check_buffer(int fd, char *stash)
 	return (free(buffer), stash);
 }
 
-char	*fill_line(char *stash)
+static char	*fill_line(char *stash)
 {
 	char	*line;
 	size_t	i;
@@ -78,7 +78,7 @@ char	*fill_line(char *stash)
 	return (line);
 }
 
-char	*clean_stash(char *stash)
+static char	*clean_stash(char *stash)
 {
 	size_t	i;
 	size_t	j;
