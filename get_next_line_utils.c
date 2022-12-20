@@ -6,7 +6,7 @@
 /*   By: croy <croy@noreply42.invalid>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/12/12 13:32:09 by croy              #+#    #+#             */
-/*   Updated: 2022/12/14 14:47:33 by croy             ###   ########lyon.fr   */
+/*   Updated: 2022/12/20 10:24:53 by croy             ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -56,41 +56,4 @@ char	*gnl_str_join(char *stash, char *buffer)
 		dst[j++] = buffer[i++];
 	dst[j] = '\0';
 	return (dst);
-}
-
-/**
- * @brief Write zeroes '\0' to a byte string
- * @param s string to allocate to
- * @param n size in bytes to allocate
- */
-void	ft_bzero(void *s, size_t n)
-{
-	size_t	i;
-
-	i = 0;
-	while (i < n)
-	{
-		((unsigned char *)s)[i] = '\0';
-		i++;
-	}
-}
-
-/**
- * @brief allocates memory and assign at 0
- *
- * @param count number of objects of byte size
- * @param size byte size of each object
- * @return void* pointer to the allocated memory
- */
-void	*ft_calloc(size_t count, size_t size)
-{
-	char	*dest;
-
-	if (size > 0 && count > SIZE_MAX / size)
-		return (NULL);
-	dest = malloc(count * size);
-	if (!dest)
-		return (NULL);
-	ft_bzero(dest, count * size);
-	return (dest);
 }

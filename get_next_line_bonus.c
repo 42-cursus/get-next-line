@@ -6,7 +6,7 @@
 /*   By: croy <croy@noreply42.invalid>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/12/08 14:58:56 by croy              #+#    #+#             */
-/*   Updated: 2022/12/16 12:42:18 by croy             ###   ########lyon.fr   */
+/*   Updated: 2022/12/20 10:23:12 by croy             ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,7 +29,7 @@ static char	*check_buffer(int fd, char *stash)
 
 	if (!stash)
 	{
-		stash = calloc(1, sizeof(char));
+		stash = malloc(sizeof(char));
 		if (!stash)
 			return (NULL);
 		stash[0] = '\0';
