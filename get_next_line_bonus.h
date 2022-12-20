@@ -6,7 +6,7 @@
 /*   By: croy <croy@noreply42.invalid>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/12/08 15:00:12 by croy              #+#    #+#             */
-/*   Updated: 2022/12/16 10:29:35 by croy             ###   ########lyon.fr   */
+/*   Updated: 2022/12/20 10:25:08 by croy             ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,7 +24,6 @@
 size_t	ft_strlen(const char *s);
 char	*ft_strrchr(const char *s, int c);
 char	*gnl_str_join(char *stash, char *buffer);
-void	*ft_calloc(size_t count, size_t size);
 char	*get_next_line(int fd);
 
 #endif
