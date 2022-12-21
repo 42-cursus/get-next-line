@@ -1,4 +1,6 @@
 #include "get_next_line.h"
+#include <stdio.h>
+#include <fcntl.h>
 
 int main(void)
 {
@@ -9,3 +11,17 @@ int main(void)
 	printf("\n2: '%s'", get_next_line(fd));
 	return (0);
 }
+
+//int main(void)
+//{
+//	int fd = open("text", O_RDONLY);
+//	char *str;
+
+//	str = get_next_line(0);
+//	while (str)
+//	{
+//		printf("%s", str);
+//		free(str);
+//		str = get_next_line(0);
+//	}
+//}
