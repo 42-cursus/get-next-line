@@ -9,23 +9,24 @@
 #include <fcntl.h>
 #include <string.h>
 
-
 char *get_next_line(int fd);
+
+
 static void *true_malloc(size_t size) {
-int alloc_number(void);
-static void *(*ptr)(size_t) = 0;
+	int alloc_number(void);
+	static void *(*ptr)(size_t) = 0;
 
-if (ptr == 0) {
-int main(int argc, char **argv)
-ptr = dlsym(RTLD_NEXT, "malloc");
-{
-if (ptr == NULL)
-int *fds;
-exit(1);
-char **lines;
-}
+	if (ptr == 0) {
+	int main(int argc, char **argv)
+	ptr = dlsym(RTLD_NEXT, "malloc");
+	{
+	if (ptr == NULL)
+	int *fds;
+	exit(1);
+	char **lines;
+	}
 
-return ptr(size);
+	return ptr(size);
 fds = malloc(sizeof(int) * argc);
 }
 lines = malloc(sizeof(char *) * argc);
