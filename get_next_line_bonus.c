@@ -6,7 +6,7 @@
 /*   By: croy <croy@noreply42.invalid>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/12/08 14:58:56 by croy              #+#    #+#             */
-/*   Updated: 2022/12/21 11:06:34 by croy             ###   ########lyon.fr   */
+/*   Updated: 2022/12/21 11:35:59 by croy             ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,7 +44,7 @@ static char	*check_buffer(int fd, char *stash)
 		stash = add_to_stash(stash, buffer);
 		if (!stash)
 			return (NULL);
-		if (ft_strrchr(stash, '\n'))
+		if (ft_strrchr(buffer, '\n'))
 			break ;
 	}
 	return (stash);

@@ -6,7 +6,7 @@
 /*   By: croy <croy@noreply42.invalid>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/12/08 14:58:56 by croy              #+#    #+#             */
-/*   Updated: 2022/12/20 10:27:06 by croy             ###   ########lyon.fr   */
+/*   Updated: 2022/12/21 11:35:59 by croy             ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,7 +24,7 @@ static char	*add_to_stash(char *stash, char *buffer)
 
 static char	*check_buffer(int fd, char *stash)
 {
-	char	*buffer;
+	char	buffer[BUFFER_SIZE + 1];
 	int		can_read;
 
 	if (!stash)
@@ -35,20 +35,19 @@ static char	*check_buffer(int fd, char *stash)
 		stash[0] = '\0';
 	}
 	can_read = 1;
-	buffer = malloc(sizeof(char) * BUFFER_SIZE + 1);
-	if (!buffer)
-		return (free(stash), NULL);
 	while (can_read)
 	{
 		can_read = read(fd, buffer, BUFFER_SIZE);
 		if (can_read < 0)
-			return (free(buffer), NULL);
+			return (NULL);
 		buffer[can_read] = '\0';
 		stash = add_to_stash(stash, buffer);
-		if (!stash || ft_strrchr(buffer, '\n'))
+		if (!stash)
+			return (NULL);
+		if (ft_strrchr(buffer, '\n'))
 			break ;
 	}
-	return (free(buffer), stash);
+	return (stash);
 }
 
 static char	*fill_line(char *stash)
@@ -89,18 +88,15 @@ static char	*clean_stash(char *stash)
 	while (stash[i] && stash[i] != '\n' )
 		i++;
 	if (!stash[i])
-		return (free(stash), NULL);
+		return (free(stash), stash = NULL, NULL);
 	temp = malloc(sizeof(char) * ((ft_strlen(stash) - i) + 1));
 	if (!temp)
-		return (free(stash), NULL);
+		return (free(stash), stash = NULL, NULL);
 	i++;
-	while (stash[i + j])
-	{
-		temp[j] = stash[i + j];
-		j++;
-	}
+	while (stash[i])
+		temp[j++] = stash[i++];
 	temp[j] = '\0';
-	return (free(stash), temp);
+	return (free(stash), stash = NULL, temp);
 }
 
 /**
@@ -115,11 +111,11 @@ char	*get_next_line(int fd)
 	static char	*stash;
 	char		*line;
 
-	if (fd < 0 || BUFFER_SIZE <= 0 || read(fd, 0, 0) != 0)
+	if (fd < 0 || BUFFER_SIZE <= 0 || read(fd, 0, 0) < 0)
 		return (free(stash), stash = NULL, NULL);
 	stash = check_buffer(fd, stash);
 	if (!stash)
-		return (NULL);
+		return (stash = NULL, NULL);
 	line = fill_line(stash);
 	if (!line)
 		return (free(stash), stash = NULL, NULL);
