@@ -6,7 +6,7 @@
 /*   By: croy <croy@noreply42.invalid>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/12/08 14:58:56 by croy              #+#    #+#             */
-/*   Updated: 2022/12/21 11:35:59 by croy             ###   ########lyon.fr   */
+/*   Updated: 2022/12/21 11:40:49 by croy             ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -89,7 +89,7 @@ static char	*clean_stash(char *stash)
 		i++;
 	if (!stash[i])
 		return (free(stash), stash = NULL, NULL);
-	temp = malloc(sizeof(char) * ((ft_strlen(stash) - i) + 1));
+	temp = malloc(sizeof(char) * (ft_strlen(stash) - i + 1));
 	if (!temp)
 		return (free(stash), stash = NULL, NULL);
 	i++;
