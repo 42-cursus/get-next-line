@@ -4,7 +4,7 @@
 
 int main(void)
 {
-	int fd = open("empty.txt", O_RDONLY);
+	int fd = open("hell.txt", O_RDONLY);
 
 	//char *dst = gnl_str_join("lol", " loli");
 	printf("\n1: '%s'", get_next_line(fd));
