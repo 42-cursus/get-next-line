@@ -6,11 +6,21 @@
 /*   By: croy <croy@noreply42.invalid>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/12/08 14:58:56 by croy              #+#    #+#             */
-/*   Updated: 2023/01/09 13:13:07 by croy             ###   ########lyon.fr   */
+/*   Updated: 2022/12/21 11:40:49 by croy             ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "get_next_line.h"
+
+static char	*add_to_stash(char *stash, char *buffer)
+{
+	char	*dst;
+
+	dst = gnl_str_join(stash, buffer);
+	free(stash);
+	stash = NULL;
+	return (dst);
+}
 
 static char	*check_buffer(int fd, char *stash)
 {
@@ -31,8 +41,7 @@ static char	*check_buffer(int fd, char *stash)
 		if (can_read < 0)
 			return (NULL);
 		buffer[can_read] = '\0';
-		stash = gnl_str_join(stash, buffer);
-		//stash = add_to_stash(stash, buffer);
+		stash = add_to_stash(stash, buffer);
 		if (!stash)
 			return (NULL);
 		if (ft_strrchr(buffer, '\n'))
@@ -76,8 +85,7 @@ static char	*clean_stash(char *stash)
 
 	i = 0;
 	j = 0;
-	//while (stash[i] && stash[i] != '\n' )
-	while (stash[i] != '\n' )
+	while (stash[i] && stash[i] != '\n' )
 		i++;
 	if (!stash[i])
 		return (free(stash), stash = NULL, NULL);
